@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<div>
+   <h1>AWS S3 File Uploading and Browser</h1>
+    <form asp-action="FileUpload" method="post" enctype="multipart/form-data">
+        <input type="file" name="formFile" multiple />
+        <button type="submit">Upload Files</button>
+    </form>
+
+</div>
+<hr
+<div>
+    <h2>Uploaded Files</h2>
+    <ul>
+        @foreach (var file in ViewBag.Files)
+        {
+            @if (@file.Key != "images/")
+            {
+                    <li>
+
+                    <a href="Home/Details/@file.Key.Split("/")[1]" target="_blank">@file.Key.Split("/")[1]</a>
+                
+                    </li>
+            }
+        }
+    </ul>
+</div>
+
